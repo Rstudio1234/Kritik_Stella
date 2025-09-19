@@ -1,6 +1,6 @@
 ---
 title: "Kritik_Stella"
-format: html
+format: pdf
 editor: visual
 ---
 
