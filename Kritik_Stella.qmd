@@ -1,0 +1,26 @@
+---
+title: "Kritik_Stella"
+format: html
+editor: visual
+---
+
+# Description of Dataset
+
+The **Theoph** dataset in R contains pharmacokinetic data from 12 subjects who were each given an oral dose of theophylline, an anti-asthmatic drug, with serum concentrations measured at 11 time points over a 25-hour period. It includes 132 observations across five variables: *Subject* (an ordered factor identifying the individual), *Wt* (weight in kilograms), *Dose* (oral dose in mg/kg), *Time* (hours since administration), and *conc* (theophylline concentration in mg/L).
+
+The dataset, originally reported by Boeckmann, Sheiner, and Beal (1994), is widely used to illustrate nonlinear mixed-effects modeling and pharmacokinetic analysis, particularly with two-compartment open models, and is discussed in texts such as Davidian & Giltinan (1995) and Pinheiro & Bates (2000).
+
+```{r}
+data("Theoph")
+```
+
+```{r}
+library(ggplot2)
+ggplot(Theoph, aes(x = Time, y = conc)) +
+  geom_point(color = "blue", size = 3) +        # scatter points
+  geom_line(color = "blue", linewidth = 1) +    # connect points
+  labs(title = "Concentration vs. Time",
+       x = "Time (hours)",
+       y = "Concentration (mg/L)") +
+  theme_minimal(base_size = 14)
+```
